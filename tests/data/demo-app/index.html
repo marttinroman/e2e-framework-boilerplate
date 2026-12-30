@@ -11,6 +11,8 @@
         margin: 4rem auto;
         padding: 1.5rem;
         line-height: 1.5;
+        color: #111827;
+        background-color: #ffffff;
       }
       label {
         display: block;
@@ -22,40 +24,63 @@
         padding: 0.5rem;
         margin-top: 0.25rem;
         box-sizing: border-box;
+        border: 1px solid #4b5563;
+        border-radius: 0.25rem;
       }
       button {
         margin-top: 1.25rem;
         padding: 0.6rem 1.2rem;
         cursor: pointer;
+        border-radius: 0.25rem;
+        border: 1px solid #1d4ed8;
+        background-color: #1d4ed8;
+        color: #ffffff;
+        font-weight: 600;
       }
       [role='alert'] {
         margin-top: 1rem;
-        color: #b91c1c;
+        color: #991b1b;
         font-weight: 500;
       }
       [role='status'] {
         margin-top: 1rem;
-        color: #15803d;
+        color: #166534;
         font-weight: 600;
       }
     </style>
   </head>
   <body>
-    <h1>Demo Login</h1>
-    <form id="login-form" novalidate>
-      <label for="email">Email</label>
-      <input id="email" name="email" type="email" autocomplete="username" required />
+    <main>
+      <h1>Demo Login</h1>
+      <form id="login-form" novalidate>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="username" required />
 
-      <label for="password">Password</label>
-      <input id="password" name="password" type="password" autocomplete="current-password" required />
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required />
 
-      <button type="submit">Sign in</button>
-    </form>
-    <div id="feedback"></div>
+        <button type="submit">Sign in</button>
+      </form>
+      <div id="feedback"></div>
+    </main>
 
     <script>
+      const SESSION_KEY = 'demo_session_email';
       const form = document.getElementById('login-form');
       const feedback = document.getElementById('feedback');
+
+      function showWelcome(email) {
+        feedback.innerHTML = '';
+        const status = document.createElement('p');
+        status.setAttribute('role', 'status');
+        status.textContent = `Welcome, ${email}`;
+        feedback.appendChild(status);
+      }
+
+      const savedEmail = localStorage.getItem(SESSION_KEY);
+      if (savedEmail) {
+        showWelcome(savedEmail);
+      }
 
       form.addEventListener('submit', (event) => {
         event.preventDefault();
@@ -65,6 +90,7 @@
         feedback.innerHTML = '';
 
         if (!email.includes('@') || password.length < 8) {
+          localStorage.removeItem(SESSION_KEY);
           const alert = document.createElement('p');
           alert.setAttribute('role', 'alert');
           alert.textContent = 'Please enter a valid email and a password of at least 8 characters.';
@@ -72,10 +98,8 @@
           return;
         }
 
-        const status = document.createElement('p');
-        status.setAttribute('role', 'status');
-        status.textContent = `Welcome, ${email}`;
-        feedback.appendChild(status);
+        localStorage.setItem(SESSION_KEY, email);
+        showWelcome(email);
       });
     </script>
   </body>

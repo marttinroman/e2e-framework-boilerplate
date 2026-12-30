@@ -1,9 +1,21 @@
+import type { ReporterDescription } from '@playwright/test';
 import { defineConfig, devices } from '@playwright/test';
 
 const isCI = Boolean(process.env.CI);
+const enableBlob = isCI || process.env.PLAYWRIGHT_BLOB === '1';
 const baseURL = process.env.BASE_URL ?? 'http://127.0.0.1:4173';
 const useBuiltInDemoApp = baseURL.startsWith('http://127.0.0.1:4173');
 const defaultTimeout = Number(process.env.DEFAULT_TIMEOUT_MS ?? 30_000);
+
+const reporters: ReporterDescription[] = [
+  ['list'],
+  ['html', { open: 'never', outputFolder: 'playwright-report' }],
+  ['allure-playwright', { resultsDir: 'allure-results' }],
+];
+
+if (enableBlob) {
+  reporters.push(['blob', { outputDir: 'blob-report' }]);
+}
 
 export default defineConfig({
   testDir: './tests',
@@ -15,11 +27,7 @@ export default defineConfig({
   expect: {
     timeout: 5_000,
   },
-  reporter: [
-    ['list'],
-    ['html', { open: 'never', outputFolder: 'playwright-report' }],
-    ['allure-playwright', { resultsDir: 'allure-results' }],
-  ],
+  reporter: reporters,
   use: {
     baseURL,
     trace: 'on-first-retry',
@@ -30,18 +38,25 @@ export default defineConfig({
   },
   projects: [
     {
+      name: 'setup',
+      testMatch: /.*\.setup\.ts/,
+    },
+    {
       name: 'chromium',
       testMatch: /e2e\/.*\.spec\.ts/,
+      dependencies: ['setup'],
       use: { ...devices['Desktop Chrome'] },
     },
     {
       name: 'firefox',
       testMatch: /e2e\/.*\.spec\.ts/,
+      dependencies: ['setup'],
       use: { ...devices['Desktop Firefox'] },
     },
     {
       name: 'webkit',
       testMatch: /e2e\/.*\.spec\.ts/,
+      dependencies: ['setup'],
       use: { ...devices['Desktop Safari'] },
     },
     {
