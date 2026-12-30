@@ -22,6 +22,11 @@ updates:
     labels:
       - security
       - dependencies
+    ignore:
+      # typescript-eslint does not yet support TypeScript 7.x
+      # Track upstream: https://github.com/typescript-eslint/typescript-eslint/issues/10940
+      - dependency-name: 'typescript'
+        update-types: ['version-update:semver-major']
     open-pull-requests-limit: 5
 
   - package-ecosystem: github-actions
