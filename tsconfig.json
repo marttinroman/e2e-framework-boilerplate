@@ -3,9 +3,17 @@
   "compilerOptions": {
     "target": "ES2022",
     "lib": ["ES2022", "DOM"],
-    "module": "ESNext",
     "moduleDetection": "force",
+    "baseUrl": ".",
+    "module": "ESNext",
     "moduleResolution": "bundler",
+    "paths": {
+      "@components/*": ["tests/components/*"],
+      "@api/*": ["tests/components/api/*"],
+      "@ui/*": ["tests/components/ui/*"],
+      "@schemas/*": ["api/schemas/*"],
+      "@utils/*": ["tests/utils/*"]
+    },
     "resolveJsonModule": true,
     "types": ["bun-types", "node"],
     "strict": true,
@@ -14,15 +22,7 @@
     "esModuleInterop": true,
     "isolatedModules": true,
     "verbatimModuleSyntax": false,
-    "skipLibCheck": true,
-    "baseUrl": ".",
-    "paths": {
-      "@components/*": ["tests/components/*"],
-      "@api/*": ["tests/components/api/*"],
-      "@ui/*": ["tests/components/ui/*"],
-      "@schemas/*": ["api/schemas/*"],
-      "@utils/*": ["tests/utils/*"]
-    }
+    "skipLibCheck": true
   },
   "include": ["**/*.ts"],
   "exclude": ["node_modules", "playwright-report", "allure-report", "test-results"]
