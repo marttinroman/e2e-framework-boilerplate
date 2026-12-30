@@ -1,0 +1,29 @@
+name: Feature Request
+description: Propose a new Playwright pattern, CI capability, or documentation improvement
+title: 'feat: '
+labels: ['enhancement']
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What pain point or testing gap does this feature address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: How should this fit into the 5-layer KATA architecture?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      description: Key criteria to consider this feature done.
+      placeholder: |
+        - [ ] Unit/E2E/API test passing in CI
+        - [ ] Documented in README.md or .context/PBI/
+    validations:
+      required: false

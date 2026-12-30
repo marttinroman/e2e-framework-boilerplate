@@ -1,0 +1,39 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      playwright-and-testing:
+        patterns:
+          - '@playwright/*'
+          - '@axe-core/*'
+          - 'allure-*'
+          - '@faker-js/*'
+      lint-and-types:
+        patterns:
+          - 'eslint*'
+          - '@antfu/*'
+          - 'prettier*'
+          - 'typescript*'
+          - '@types/*'
+    labels:
+      - security
+      - dependencies
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      actions:
+        patterns:
+          - '*'
+    labels:
+      - security
+      - ci/cd
+    open-pull-requests-limit: 5
