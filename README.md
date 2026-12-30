@@ -33,6 +33,8 @@ Layer 1: TestContext    → Config, .env fail-fast validation & Faker utilities
 Layer 2: UiBase/ApiBase → Auto-wait Playwright Page & lazy HTTP wrappers
     ↓ extends
 Layer 3: Page Objects   → Atomic Test Components (ATCs) with inline locators
+    ↓ composed by
+Steps Module            → Reusable ATC precondition chains (tests/components/steps/)
     ↓ injected into
 Layer 4: TestFixture    → Typed DI ({ ctx, ui, api }) with isolated contexts
     ↓ executed by
