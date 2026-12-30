@@ -54,21 +54,19 @@ bun run xray
 
 ## Project Identity
 
-> Replace placeholders with your project details.
-
-| Aspect             | Value                                                     |
-| ------------------ | --------------------------------------------------------- |
-| **Name**           | [Your Project Name]                                       |
-| **Type**           | [e.g., B2B Web Platform, E-commerce, SaaS]                |
-| **Stack**          | [e.g., React + TypeScript (FE), Node.js (BE), PostgreSQL] |
-| **Target Repo**    | [Path to application repository]                          |
-| **Starter Repo**   | [Path to this project-starter repository]                 |
-| **Test Framework** | Playwright + KATA + Allure                                |
+| Aspect             | Value                                                                   |
+| ------------------ | ----------------------------------------------------------------------- |
+| **Name**           | E2E Framework Boilerplate                                               |
+| **Type**           | Open Source E2E Testing Framework & Boilerplate (MIT)                   |
+| **Stack**          | Playwright 1.40+ · TypeScript 5.x (strict) · Bun / Node.js 18+ · Allure |
+| **Target Repo**    | `https://github.com/marttinroman/e2e-framework-boilerplate`             |
+| **Starter Repo**   | `e2e-framework-boilerplate` (single repo)                               |
+| **Test Framework** | Playwright + KATA (5-layer) + Allure + GitHub Actions                   |
 
 **TL;DR Flow:**
 
 ```
-[User Action] → [System Process] → [Outcome]
+Clone / PR → TestContext (.env validation) → TestFixture (DI) → Page Objects / ATCs → UiBase / ApiBase → SUT → HTML & Allure Reports
 ```
 
 ---
@@ -252,26 +250,23 @@ tests/
 
 ## Critical Test Priorities
 
-> Update with your project's priorities.
-
-| Priority | Flow     | Business Impact  | Status |
-| -------- | -------- | ---------------- | ------ |
-| Critical | [Flow 1] | [Why it matters] | [ ]    |
-| Critical | [Flow 2] | [Why it matters] | [ ]    |
-| High     | [Flow 3] | [Why it matters] | [ ]    |
+| Priority | Flow                              | Business Impact                                  | Status |
+| -------- | --------------------------------- | ------------------------------------------------ | ------ |
+| Critical | Valid Login ATC (`smoke.spec.ts`) | Confirms 5-layer KATA UI flow & auto-waiting     | [x]    |
+| Critical | Invalid Login Validation ATC      | Confirms equivalence partitioning & alert assert | [x]    |
+| High     | API Health Check (`ApiBase`)      | Confirms lazy API-only fixture without browser   | [x]    |
+| High     | Multi-browser CI Matrix           | Chromium, Firefox & WebKit green on GitHub PR    | [x]    |
 
 ---
 
 ## Discovery Progress
 
-> Track which discovery prompts have been completed.
-
-| Phase                  | Status         | Output Files                                                                       |
-| ---------------------- | -------------- | ---------------------------------------------------------------------------------- |
-| Fase 1: Constitution   | [Pending/Done] | `idea/*`                                                                           |
-| Fase 2: Architecture   | [Pending/Done] | `PRD/*`, `SRS/*`                                                                   |
-| Fase 3: Infrastructure | [Pending/Done] | `SRS/infrastructure.md`                                                            |
-| Context Generators     | [Pending/Done] | `business-data-map`, `api-architecture`, `project-dev-guide`, `project-test-guide` |
+| Phase                  | Status | Output Files                                                                                                |
+| ---------------------- | ------ | ----------------------------------------------------------------------------------------------------------- |
+| Fase 1: Constitution   | Done   | `.context/idea/business-model.md`, `.context/idea/market-context.md`                                        |
+| Fase 2: Architecture   | Done   | `.context/PRD/*.md`, `.context/SRS/{functional,non-functional,architecture}-specs.md`, `api-contracts.yaml` |
+| Fase 3: Infrastructure | Done   | `playwright.config.ts`, `tests/**`, `.github/workflows/ci.yml`, `package.json`, `.env.example`              |
+| Context Generators     | Done   | `.context/business-data-map.md`, `AGENTS.md`                                                                |
 
 ---
 
@@ -279,65 +274,61 @@ tests/
 
 ### Configured
 
-- [ ] Playwright MCP (browser automation)
-- [ ] Database MCP (data validation)
-- [ ] Atlassian MCP (Jira integration)
-- [ ] OpenAPI MCP (API exploration)
-- [ ] Context7 MCP (library documentation)
-- [ ] Bun runtime
-- [ ] ESLint + Prettier
-- [ ] Husky pre-commit hooks
-- [ ] GitHub Actions workflows
+- [x] Playwright + Chromium (local) & Chromium/Firefox/WebKit (GitHub Actions)
+- [x] Bun runtime & lockfile (`bun.lock`)
+- [x] ESLint + Prettier (`bun run lint`, `bun run format:check`)
+- [x] Husky pre-commit hooks
+- [x] GitHub Actions workflows (`.github/workflows/ci.yml`)
+- [x] Allure Report CLI (`bun run report:generate`, `bun run report:open`)
 
 ### Pending
 
-- [ ] Staging environment URLs in `.env`
-- [ ] Test user credentials in `.env`
-- [ ] TMS credentials (Xray)
+- [ ] Target SUT URLs & credentials in local `.env` (defaults to built-in demo app at `127.0.0.1:4173`)
+- [ ] TMS credentials (Xray, optional)
 
 ---
 
 ## Testing Decisions
 
-| Aspect        | Decision                   | Rationale         |
-| ------------- | -------------------------- | ----------------- |
-| **Priority**  | [API first / E2E first]    | [Reason]          |
-| **Browsers**  | [Chromium / multi-browser] | [Reason]          |
-| **Test Data** | [Faker / fixtures / both]  | [Reason]          |
-| **Isolation** | Each test independent      | Standard practice |
+| Aspect        | Decision                                | Rationale                                                     |
+| ------------- | --------------------------------------- | ------------------------------------------------------------- |
+| **Priority**  | UI + API smoke baseline                 | Proves both `UiBase` and `ApiBase` layers out of the box      |
+| **Browsers**  | Chromium (local), 3-browser matrix (CI) | Fast local feedback + full cross-browser coverage in PRs      |
+| **Test Data** | Faker + `.env` defaults                 | Deterministic isolation with zero external service dependency |
+| **Isolation** | Each test gets fresh BrowserContext     | Enables `fullyParallel: true` with 0 shared session state     |
 
 ---
 
 ## Known Issues & Blockers
 
-| Issue               | Severity          | Status          |
-| ------------------- | ----------------- | --------------- |
-| [Issue description] | [HIGH/MEDIUM/LOW] | [Open/Resolved] |
+| Issue                                                   | Severity | Status                                 |
+| ------------------------------------------------------- | -------- | -------------------------------------- |
+| `bunx` symlink missing in `~/.bun/bin` on local machine | LOW      | Open (workaround: `bun x ...`)         |
+| Pre-existing ESLint warning in `cli/update-template.js` | LOW      | Open (warning only, does not block CI) |
 
 ---
 
 ## Session Log
 
-> Log significant changes per session. Delete old entries as needed.
+### 2026-12-30 - Phases 1–3 Foundation & PR #1
 
-### [DATE] - [Session Title]
-
-- [Change 1]
-- [Change 2]
-- Result: [Outcome]
+- Generated Phase 1 docs (`.context/idea/business-model.md`, `.context/idea/market-context.md`).
+- Generated Phase 2 PRD (5 epics, 16 US) & SRS (16 FR 1:1, NFRs, Mermaid architecture, OpenAPI 3.0 SUT contract template).
+- Implemented Phase 3 infrastructure: `playwright.config.ts`, KATA 5-layer `tests/`, built-in demo server, `.env.example`, `.github/workflows/ci.yml`, and `package.json` scripts.
+- Opened PR #1 (`feat/e2e-foundation-phases-1-3`), fixed 40 ESLint formatting errors (`b08e23c`), and verified all 4 CI checks green (Typecheck & Lint + Chromium/Firefox/WebKit).
+- Generated `allure-report/` and updated `AGENTS.md` and `.context/business-data-map.md`.
 
 ---
 
 ## Next Actions
 
-1. **[Priority 1]**
-   - [ ] [Subtask]
-   - [ ] [Subtask]
-
-2. **[Priority 2]**
-   - [ ] [Subtask]
+1. **Merge PR #1**
+   - [ ] Review and merge https://github.com/marttinroman/e2e-framework-boilerplate/pull/1 into `main`.
+2. **Optional enhancements**
+   - [ ] Align `README.md` with any newly added scripts (`typecheck`, `report:html`, `test:e2e:chromium`).
+   - [ ] Add custom SUT Page Objects / API components when targeting an external application.
 
 ---
 
-**Last Updated**: [DATE]
-**Session Count**: [N]
+**Last Updated**: 2026-12-30
+**Session Count**: 1
