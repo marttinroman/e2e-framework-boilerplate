@@ -81,7 +81,7 @@ jobs:
           path: blob-report/
 
   e2e:
-    name: E2E (${{ matrix.project }} · shard ${{ matrix.shard }}/${{ env.TOTAL_SHARDS }})
+    name: E2E (${{ matrix.project }} · shard ${{ matrix.shard }}/${{ inputs.shards || '2' }})
     runs-on: ubuntu-latest
     timeout-minutes: 15
     needs: static-checks
