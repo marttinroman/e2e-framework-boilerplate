@@ -6,7 +6,7 @@ const useBuiltInDemoApp = baseURL.startsWith('http://127.0.0.1:4173');
 const defaultTimeout = Number(process.env.DEFAULT_TIMEOUT_MS ?? 30_000);
 
 export default defineConfig({
-  testDir: './tests/e2e',
+  testDir: './tests',
   fullyParallel: true,
   forbidOnly: isCI,
   retries: isCI ? 2 : 0,
@@ -31,15 +31,22 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
+      testMatch: /e2e\/.*\.spec\.ts/,
       use: { ...devices['Desktop Chrome'] },
     },
     {
       name: 'firefox',
+      testMatch: /e2e\/.*\.spec\.ts/,
       use: { ...devices['Desktop Firefox'] },
     },
     {
       name: 'webkit',
+      testMatch: /e2e\/.*\.spec\.ts/,
       use: { ...devices['Desktop Safari'] },
+    },
+    {
+      name: 'api',
+      testMatch: /integration\/.*\.spec\.ts/,
     },
   ],
   webServer: useBuiltInDemoApp

@@ -1,49 +1,61 @@
 # E2E Framework Boilerplate
 
-> **Modular, Production-Ready End-to-End Testing Engine with Playwright, TypeScript & Page Object Model.**
+> **Modular, Production-Ready End-to-End Testing Engine with Playwright, TypeScript & KATA Architecture.**
 
-[![CI Test Suite](https://github.com/marttinroman/e2e-framework-boilerplate/actions/workflows/ci.yml/badge.svg)](https://github.com/marttinroman/e2e-framework-boilerplate/actions)
+[![CI Test Suite](https://github.com/marttinroman/e2e-framework-boilerplate/actions/workflows/ci.yml/badge.svg)](https://github.com/marttinroman/e2e-framework-boilerplate/actions/workflows/ci.yml)
 [![Playwright](https://img.shields.io/badge/Playwright-1.40+-45ba4b?logo=playwright&logoColor=white)](https://playwright.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE.md)
-[![Author](https://img.shields.io/badge/Author-Marttin%20Roman-0ea5e9)](https://marttinroman.github.io)
+[![Public Roadmap](https://img.shields.io/badge/Roadmap-GitHub%20Project%20%232-8957e5?logo=github)](https://github.com/users/marttinroman/projects/2)
+[![Live Allure Report](https://img.shields.io/badge/Allure%20Report-GitHub%20Pages-ff9800?logo=githubpages&logoColor=white)](https://marttinroman.github.io/e2e-framework-boilerplate/)
 
 ---
 
 ## 1. Overview & Business Value
 
-In fast-shipping engineering teams, end-to-end testing suites often degrade over time into a slow, brittle bottleneck filled with false positives (*flaky tests*). Developers begin bypassing CI checks, leading to critical regressions in production.
+In fast-shipping engineering teams, end-to-end testing suites often degrade into a slow, brittle bottleneck filled with false positives (*flaky tests*). Developers start bypassing CI checks, letting critical regressions reach production.
 
-**The Solution:** This boilerplate provides an enterprise-grade starting architecture for Playwright and TypeScript designed around the **KATA Architecture & Page Object Model**:
-- **Zero Flakiness:** Dynamic auto-waiting locators and isolated browser contexts.
-- **High Throughput:** Multi-browser parallel execution reducing test pipeline runs by up to **75%**.
-- **Developer Experience:** Strict TypeScript types, custom test fixtures, and unified Allure reporting.
+**The Solution:** This boilerplate provides an enterprise-grade starting architecture for Playwright and TypeScript built around the **5-Layer KATA Architecture**:
+
+- **Zero Flakiness by Design:** Dynamic auto-waiting locators and isolated `BrowserContext` per test.
+- **High CI Throughput:** Multi-browser parallel execution across **Chromium, Firefox, and WebKit** (`50%–75%` faster vs. sequential runs).
+- **Zero-Config Demo App:** Ships with a self-contained HTTP demo server (`http://127.0.0.1:4173`) so tests pass immediately offline or in CI.
+- **Open Source Governance:** MIT licensed with [SECURITY.md](SECURITY.md), [CONTRIBUTING.md](CONTRIBUTING.md), and a transparent [Public Roadmap & Changelog](https://github.com/users/marttinroman/projects/2).
 
 ---
 
 ## 2. Layered Architecture (KATA Pattern)
 
-```
-TestContext (Layer 1) - Config, Environment variables, Faker utilities
+```text
+Layer 1: TestContext    → Config, .env fail-fast validation & Faker utilities
     ↓ extends
-UiBase (Layer 2) - Robust Playwright Page wrappers & auto-wait interactions
+Layer 2: UiBase/ApiBase → Auto-wait Playwright Page & lazy HTTP wrappers
     ↓ extends
-Page Objects (Layer 3) - Atomic Test Components (ATCs) for specific user flows
+Layer 3: Page Objects   → Atomic Test Components (ATCs) with inline locators
     ↓ injected into
-Test Fixtures (Layer 4) - Dependency injection for isolated test execution
+Layer 4: TestFixture    → Typed DI ({ ctx, ui, api }) with isolated contexts
     ↓ executed by
-Spec Files (Layer 5) - High-level test scenarios & assertions
+Layer 5: Spec Files     → High-level E2E & API contract scenarios
 ```
+
+Full architectural documentation lives in [`.context/`](.context/):
+- **Phase 1 (Constitution):** [business-model.md](.context/idea/business-model.md) · [market-context.md](.context/idea/market-context.md)
+- **Phase 2 (PRD & SRS):** [mvp-scope.md](.context/PRD/mvp-scope.md) · [functional-specs.md](.context/SRS/functional-specs.md) · [architecture-specs.md](.context/SRS/architecture-specs.md) · [api-contracts.yaml](.context/SRS/api-contracts.yaml)
+- **Phase 4 (Product Backlog):** [epic-tree.md](.context/PBI/epic-tree.md)
+- **System Map:** [business-data-map.md](.context/business-data-map.md) · [AGENTS.md](AGENTS.md)
+
+> **Note on `README_repo.md`:** Kept intentionally as the original upstream template reference from `ai-driven-project-starter`.
 
 ---
 
 ## 3. Tech Stack
 
-- **Runner & Automation:** [Playwright](https://playwright.dev/)
-- **Language:** TypeScript 5.x (Strict mode)
+- **Runner & Automation:** [Playwright](https://playwright.dev/) 1.40+
+- **Language:** TypeScript 5.x (`strict: true`)
 - **Runtime & Package Manager:** [Bun](https://bun.sh) / Node.js 18+
-- **Reporting:** Allure TestOps & Playwright HTML Report
-- **CI/CD:** GitHub Actions (Linux VM matrix)
+- **Synthetic Data:** `@faker-js/faker`
+- **Reporting:** Allure Report + Playwright HTML Report
+- **CI/CD:** GitHub Actions (Linux VM matrix + automated GitHub Pages Allure demo)
 
 ---
 
@@ -56,45 +68,53 @@ Spec Files (Layer 5) - High-level test scenarios & assertions
 git clone https://github.com/marttinroman/e2e-framework-boilerplate.git
 cd e2e-framework-boilerplate
 
-# Install dependencies
-bun install   # or npm install
+# Install dependencies (Bun or npm)
+bun install
 
-# Install Playwright browser binaries
-bunx playwright install --with-deps
+# Install Playwright browsers (Chromium for fast local runs)
+bunx playwright install chromium
 ```
 
-### Running Tests
+### Environment Configuration (Optional)
 
 ```bash
-# Run all E2E tests in headless mode
-bun run test:e2e
-
-# Run tests in UI mode (interactive debugger)
-bunx playwright test --ui
-
-# Run tests on specific browser
-bunx playwright test --project=chromium
-
-# Generate and view Allure Report
-bun run report:generate
-bun run report:open
+cp .env.example .env
 ```
+
+Leave `BASE_URL` at its default (`http://127.0.0.1:4173`) to run against the built-in demo server automatically. Point it to any external staging URL to test your own app.
+
+### Available Scripts
+
+| Command | Description |
+| --- | --- |
+| `bun run test:e2e` | Run all E2E tests across Chromium, Firefox, and WebKit |
+| `bun run test:e2e:chromium` | Run E2E smoke suite on Chromium (fast local feedback) |
+| `bun run test:e2e:ui` | Launch Playwright interactive UI debugger |
+| `bun run test:api` | Run API contract tests (`tests/integration/`) with zero browser launch |
+| `bun run typecheck` | Run strict TypeScript check (`tsc --noEmit`) |
+| `bun run lint` | Lint codebase with ESLint |
+| `bun run format:check` | Verify formatting with Prettier |
+| `bun run report:generate` | Build static Allure HTML report into `allure-report/` |
+| `bun run report:open` | Serve and open Allure Report locally |
+| `bun run report:html` | Open native Playwright HTML Report |
 
 ---
 
-## 5. CI/CD Integration
+## 5. CI/CD & Live Reporting
 
-The repository includes a ready-to-use GitHub Actions workflow (`.github/workflows/ci.yml`) that executes on every pull request, running tests in parallel and uploading artifacts on failure (traces, videos, screenshots).
+- **[CI Test Suite](.github/workflows/ci.yml):** Runs on every PR/push to `main` and `staging`: `typecheck` + `lint` gate followed by a parallel **Chromium / Firefox / WebKit** matrix uploading traces, videos, screenshots, and reports for 14 days.
+- **[Allure Report on GitHub Pages](.github/workflows/pages-allure.yml):** Runs on merges to `main` and publishes the latest interactive Allure Report to [GitHub Pages](https://marttinroman.github.io/e2e-framework-boilerplate/).
 
 ---
 
 ## 6. Author & Contact
 
 **Marttin Roman**  
-*Senior QA Automation Engineer & SDET*  
-- **Portfolio:** [marttinroman.github.io](https://marttinroman.github.io)  
-- **LinkedIn:** [linkedin.com/in/marttinroman](https://linkedin.com/in/marttinroman)  
-- **Email:** [marttinroman@gmail.com](mailto:marttinroman@gmail.com)  
+*Senior QA Automation Engineer & SDET*
+
+- **Portfolio:** [marttinroman.github.io](https://marttinroman.github.io)
+- **LinkedIn:** [linkedin.com/in/marttinroman](https://linkedin.com/in/marttinroman)
+- **Email:** [marttinroman@gmail.com](mailto:marttinroman@gmail.com)
 
 ---
 
