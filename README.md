@@ -19,7 +19,8 @@ In fast-shipping engineering teams, end-to-end testing suites often degrade into
 
 - **Zero Flakiness by Design:** Dynamic auto-waiting locators and isolated `BrowserContext` per test.
 - **Enterprise CI Sharding & Unified Reports:** `2 shards × 3 browsers` parallel matrix (`blob` reporter) merged into a single Playwright HTML Report, single Allure Report, and a live **GitHub Actions Job Summary dashboard**.
-- **Session Reuse & Accessibility Built In:** `storageState` auth setup (`auth.setup.ts` → `authenticated.spec.ts`) and automated WCAG 2.1 A/AA checks with `@axe-core/playwright`.
+- **Session Reuse, Accessibility & Visual Checks:** `storageState` auth setup (`auth.setup.ts` → `authenticated.spec.ts`), WCAG 2.1 A/AA checks with `@axe-core/playwright`, and Chromium visual regression baselines (`toHaveScreenshot()`).
+- **Reusable Steps & Full OpenAPI CRUD:** Composable KATA `AuthSteps` preconditions (`tests/components/steps/`) and browser-free OpenAPI 3.0.3 contract tests covering `/api/health`, `/api/auth/login`, and `/api/items` CRUD.
 - **Zero-Config Demo App:** Ships with a self-contained HTTP demo server (`http://127.0.0.1:4173`) so tests pass immediately offline or in CI.
 - **Open Source Governance:** MIT licensed with [SECURITY.md](SECURITY.md), [CONTRIBUTING.md](CONTRIBUTING.md), Dependabot, structured PR/Issue templates, and a transparent [Public Roadmap & Changelog](https://github.com/users/marttinroman/projects/2).
 
@@ -118,7 +119,7 @@ static-checks (typecheck + lint)
 ```
 
 - **[CI Test Suite](.github/workflows/ci.yml):** Runs on every PR/push to `main` and `staging` with configurable shard count (`workflow_dispatch` input `shards`). All shard outputs are merged into unified HTML & Allure artifacts (14-day retention) plus an executive breakdown in the GitHub Actions Job Summary.
-- **[Allure Report on GitHub Pages](.github/workflows/pages-allure.yml):** Runs sharded Chromium + API contract tests on merges to `main` and publishes the merged Allure Report to [GitHub Pages](https://marttinroman.github.io/e2e-framework-boilerplate/).
+- **[Allure Report on GitHub Pages](.github/workflows/pages-allure.yml):** Runs sharded Chromium + API contract tests on merges to `main`, restores previous `history/*.json` for live **historical trend charts**, writes `executor.json` build links, and publishes to [GitHub Pages](https://marttinroman.github.io/e2e-framework-boilerplate/).
 
 ---
 

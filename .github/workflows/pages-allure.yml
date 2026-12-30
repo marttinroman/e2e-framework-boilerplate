@@ -103,14 +103,34 @@ jobs:
           pattern: pages-allure-results-*
           merge-multiple: true
 
-      - name: Write Allure environment metadata
+      - name: Restore previous Allure history from GitHub Pages
+        env:
+          PAGES_URL: https://marttinroman.github.io/e2e-framework-boilerplate
         run: |
+          mkdir -p merged-allure-results/history
+          for file in history.json history-trend.json duration-trend.json retry-trend.json categories-trend.json; do
+            curl -sfL "${PAGES_URL}/history/${file}" -o "merged-allure-results/history/${file}" || rm -f "merged-allure-results/history/${file}"
+          done
+
+      - name: Write Allure executor and environment metadata
+        run: |
+          cat <<EOF > merged-allure-results/executor.json
+          {
+            "name": "GitHub Actions",
+            "type": "github",
+            "reportName": "E2E Framework Boilerplate — Sharded Allure Report",
+            "buildOrder": ${GITHUB_RUN_NUMBER},
+            "buildName": "Run #${GITHUB_RUN_NUMBER} (${GITHUB_REF_NAME})",
+            "buildUrl": "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          }
+          EOF
           {
             echo "FRAMEWORK=Playwright + TypeScript + KATA 5-Layer"
             echo "SHARDS=2 (Chromium) + API Contract"
             echo "ACCESSIBILITY=@axe-core/playwright (WCAG 2.1 A/AA)"
             echo "AUTH_STRATEGY=storageState Reuse"
-            echo "REPORT_SOURCE=GitHub Actions Sharded Merge"
+            echo "VISUAL_REGRESSION=toHaveScreenshot (Linux + Darwin baselines)"
+            echo "REPORT_SOURCE=GitHub Actions Sharded Merge + Historical Trends"
           } > merged-allure-results/environment.properties
 
       - name: Generate unified Allure Report
