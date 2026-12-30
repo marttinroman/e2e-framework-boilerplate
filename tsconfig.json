@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/tsconfig",
   "compilerOptions": {
     "target": "ES2022",
-    "lib": ["ES2022"],
+    "lib": ["ES2022", "DOM"],
     "module": "ESNext",
     "moduleDetection": "force",
     "moduleResolution": "bundler",
@@ -14,8 +14,16 @@
     "esModuleInterop": true,
     "isolatedModules": true,
     "verbatimModuleSyntax": false,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@components/*": ["tests/components/*"],
+      "@api/*": ["tests/components/api/*"],
+      "@ui/*": ["tests/components/ui/*"],
+      "@schemas/*": ["api/schemas/*"],
+      "@utils/*": ["tests/utils/*"]
+    }
   },
   "include": ["**/*.ts"],
-  "exclude": ["node_modules"]
+  "exclude": ["node_modules", "playwright-report", "allure-report", "test-results"]
 }
