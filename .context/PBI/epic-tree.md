@@ -16,7 +16,7 @@
 | **EPIC-E2E-004** | Reportabilidad y depuración | Phase 3 · Infrastructure | Reporting | P1 · High | `Done` | [epic.md](./epics/EPIC-E2E-004-reporting-diagnostics/epic.md) | [feature-test-plan.md](./epics/EPIC-E2E-004-reporting-diagnostics/feature-test-plan.md) |
 | **EPIC-E2E-005** | Integración continua (CI/CD) y documentación | Phase 3 · Infrastructure | CI/CD | P0 · Critical | `Done` | [epic.md](./epics/EPIC-E2E-005-ci-cd-and-docs/epic.md) | [feature-test-plan.md](./epics/EPIC-E2E-005-ci-cd-and-docs/feature-test-plan.md) |
 | **EPIC-E2E-006** | Evolución pública, gobernanza y live reporting | Phase 4 · Evolution | Documentation / Security | P1 · High | `Done` | [epic.md](./epics/EPIC-E2E-006-public-polish-and-governance/epic.md) | [feature-test-plan.md](./epics/EPIC-E2E-006-public-polish-and-governance/feature-test-plan.md) |
-| **EPIC-E2E-007** | Enterprise Playwright Patterns (`v1.1`: Auth, A11y, CI Sharding, Zero-Warning Lint) | Phase 4 · Evolution | CI/CD / QE | P0 · Critical | `In Progress` | [epic.md](./epics/EPIC-E2E-007-enterprise-patterns/epic.md) | [feature-test-plan.md](./epics/EPIC-E2E-007-enterprise-patterns/feature-test-plan.md) |
+| **EPIC-E2E-007** | Enterprise Playwright Patterns (`v1.1`: Auth, A11y, CI Sharding, Zero-Warning Lint) | Phase 4 · Evolution | CI/CD / QE | P0 · Critical | `Done` | [epic.md](./epics/EPIC-E2E-007-enterprise-patterns/epic.md) | [feature-test-plan.md](./epics/EPIC-E2E-007-enterprise-patterns/feature-test-plan.md) |
 
 ---
 
