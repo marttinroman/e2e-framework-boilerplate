@@ -100,8 +100,8 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Install Playwright browser (${{ matrix.project }})
-        run: bunx playwright install --with-deps ${{ matrix.project }}
+      - name: Install Playwright browser (${{ matrix.project }} + chromium for setup)
+        run: bunx playwright install --with-deps chromium ${{ matrix.project }}
 
       - name: Run sharded E2E tests
         env:
