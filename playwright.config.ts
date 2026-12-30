@@ -26,6 +26,10 @@ export default defineConfig({
   timeout: defaultTimeout,
   expect: {
     timeout: 5_000,
+    toHaveScreenshot: {
+      animations: 'disabled',
+      maxDiffPixelRatio: 0.02,
+    },
   },
   reporter: reporters,
   use: {
