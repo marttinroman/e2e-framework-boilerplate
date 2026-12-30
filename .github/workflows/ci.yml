@@ -129,8 +129,8 @@ jobs:
     name: Merge Sharded Reports & Dashboard
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    needs: [e2e, api-contract]
-    if: always()
+    needs: [static-checks, e2e, api-contract]
+    if: ${{ !cancelled() && needs.static-checks.result == 'success' }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
