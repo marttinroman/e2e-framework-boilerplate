@@ -265,7 +265,8 @@ tests/
 | ---------------------- | ------ | ----------------------------------------------------------------------------------------------------------- |
 | Fase 1: Constitution   | Done   | `.context/idea/business-model.md`, `.context/idea/market-context.md`                                        |
 | Fase 2: Architecture   | Done   | `.context/PRD/*.md`, `.context/SRS/{functional,non-functional,architecture}-specs.md`, `api-contracts.yaml` |
-| Fase 3: Infrastructure | Done   | `playwright.config.ts`, `tests/**`, `.github/workflows/ci.yml`, `package.json`, `.env.example`              |
+| Fase 3: Infrastructure | Done   | `playwright.config.ts`, `tests/**`, `.github/workflows/{ci,pages-allure}.yml`, `package.json`, `.env.example` |
+| Fase 4: Specification  | Done   | `.context/PBI/epic-tree.md`, `.context/PBI/epics/EPIC-E2E-001..006/` (synced with GitHub Project #2) |
 | Context Generators     | Done   | `.context/business-data-map.md`, `AGENTS.md`                                                                |
 
 ---
