@@ -1,6 +1,6 @@
 # EPIC-E2E-007: Enterprise Playwright Patterns (`v1.1`)
 
-> **Estado:** `In Progress` | **Phase:** Phase 4 · Evolution | **Priority:** `P0 · Critical`  
+> **Estado:** `Done` (`v1.1.0`) | **Phase:** Phase 4 · Evolution | **Priority:** `P0 · Critical`  
 > **GitHub Issues:** #8, #9, #10, #11, #12, #13 | **Board:** [GitHub Project #2](https://github.com/users/marttinroman/projects/2)
 
 ## Objetivo
